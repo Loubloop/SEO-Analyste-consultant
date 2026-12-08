@@ -49,7 +49,7 @@ hn_list() {
 body_links() {
   tr -s '\r\n\t' ' ' < "$1" | awk '{s=$0; i=index(tolower(s),"<main"); if(i>0){s=substr(s,i); e=index(tolower(s),"</main>"); if(e>0) s=substr(s,1,e)}
     n=split(s,p,/<[aA][ ]/); for(k=2;k<=n;k++){q=p[k]; if(!match(q,/href=["'"'"'][^"'"'"']*["'"'"']/)) continue; h=substr(q,RSTART+6,RLENGTH-7);
-    g=index(q,">"); e=index(q,"</a>"); if(e==0) e=index(q,"</A>"); t=(e>g)?substr(q,g+1,e-g-1):""; gsub(/<[^>]*>/," ",t); gsub(/  +/," ",t); gsub(/ \./,".",t); gsub(/ ,/,",",t); sub(/^ /,"",t); sub(/ $/,"",t); if(length(t)>60) t=substr(t,1,57) "..."; print h "\t" t}}' | decode
+    g=index(q,">"); e=index(q,"</a>"); if(e==0) e=index(q,"</A>"); t=(e>g)?substr(q,g+1,e-g-1):""; gsub(/<[^>]*>/," ",t); gsub(/  +/," ",t); gsub(/ \./,".",t); gsub(/ ,/,",",t); sub(/^ /,"",t); sub(/ $/,"",t); if(length(t)>60){u=substr(t,1,57); if(u ~ / /){sub(/ [^ ]*$/,"",u); t=u "..."}}; print h "\t" t}}' | decode
 }
 
 echo "# Audit SEO automatisé — $BASE"
