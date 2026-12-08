@@ -1,6 +1,6 @@
 ---
 name: seo-audit-complet
-description: Audit SEO complet d'un site web — technique (canonical, hreflang, sitemap, Core Web Vitals), on-page (title, meta, Hn, alt, maillage, contenu), popularité (backlinks, ancres, concurrent), SEO local (NAP, fiche Google), mesure (KPI, UTM, GA4), visibilité dans les réponses des IA, puis recommandations priorisées (impact/effort) et plan à 90 jours — avec preuves et sans chiffre inventé. À utiliser quand on demande d'auditer ou d'analyser le référencement d'un site, de préparer un rapport ou une soutenance SEO, de prioriser des actions SEO ou de vérifier la visibilité d'une entreprise sur Google et dans les IA. Full SEO audit skill (technical, on-page, backlinks, local, KPI, AI visibility, 90-day plan).
+description: Audit SEO complet d'un site web — technique (canonical, hreflang, sitemap, Core Web Vitals), on-page (title, meta, structure Hn, alt, maillage interne, cocon sémantique, champ lexical, contenu), popularité (backlinks, ancres, concurrent), SEO local (NAP, fiche Google), mesure (KPI, UTM, GA4), visibilité dans les réponses des IA, puis recommandations priorisées (impact/effort) et plan à 90 jours — avec preuves et sans chiffre inventé. À utiliser quand on demande d'auditer ou d'analyser le référencement d'un site, de préparer un rapport ou une soutenance SEO, de prioriser des actions SEO ou de vérifier la visibilité d'une entreprise sur Google et dans les IA. Full SEO audit skill (technical, on-page, backlinks, local, KPI, AI visibility, 90-day plan).
 ---
 
 # Audit SEO complet
@@ -21,7 +21,7 @@ Méthode en 8 étapes, éprouvée sur un vrai audit noté (hôtel 5★ en Martin
 
 | Seul (outils : bash, curl, lecture du HTML) | Humain obligatoire |
 |---|---|
-| Redirections HTTP/HTTPS/www, robots.txt, sitemaps, canonical, hreflang, title/meta/Hn/alt/maillage, poids des images, 404, JSON-LD | Positions Google : navigation **privée**, depuis le **lieu cible**, sans guillemets, avec captures |
+| Redirections HTTP/HTTPS/www, robots.txt, sitemaps, canonical, hreflang, title/meta/Hn/alt/maillage, plan Hn complet, pages orphelines, ancres, champ lexical, poids des images, 404, JSON-LD | Positions Google : navigation **privée**, depuis le **lieu cible**, sans guillemets, avec captures |
 | Rédaction, tableaux, matrice impact/effort, plan, KPI | Ahrefs/Semrush (captcha anti-robot), fiche d'établissement Google, avis |
 | Mise en page du rapport (PDF) et du diaporama | Tests réels dans Perplexity / ChatGPT / Gemini / Aperçu IA de Google |
 | | Accès Search Console / GA4 du client (sinon objectifs en % d'évolution) |
@@ -41,14 +41,24 @@ Donner la fiche (modèle 1). Règles : fenêtre privée, google.fr, lieu cible, 
 
 ### Étape 2 — Technique
 ```
-bash scripts/seo_audit.sh https://exemple.com [/page1/ /page2/] [--images] [--psi]
+bash scripts/seo_audit.sh https://exemple.com [/page1/ /page2/] [--images] [--psi] [--hn] [--maillage]
 ```
-Le script sort des tableaux Markdown : variantes http/www, robots.txt, sitemaps (balises vs URL uniques), et par page : code, TTFB, title/meta (longueurs), H1/H2, images sans alt, mots, liens internes, canonical (elle-même / autre), hreflang, JSON-LD. `--images` repère les images > 300 Ko (y compris l'original derrière un srcset). `--psi` interroge PageSpeed (mobile) ; si le quota partagé est dépassé : `export PSI_KEY=...` (clé gratuite) ou relever à la main sur pagespeed.web.dev.
+Le script sort des tableaux Markdown : variantes http/www, robots.txt, sitemaps (balises vs URL uniques), et par page : code, TTFB, title/meta (longueurs), H1/H2, images sans alt, mots, liens internes, canonical (elle-même / autre), hreflang, JSON-LD. `--images` repère les images > 300 Ko (y compris l'original derrière un srcset). `--psi` interroge PageSpeed (mobile) ; si le quota partagé est dépassé : `export PSI_KEY=...` (clé gratuite) ou relever à la main sur pagespeed.web.dev. `--hn` et `--maillage` servent à l'étape 3 bis. Si le sitemap déclaré dans robots.txt est sur **un autre domaine**, le script le signale et utilise le sitemap du domaine audité : tester alors l'autre domaine à part (copie du site possible).
 Puis lire `references/seuils-et-baremes.md` pour la gravité et les seuils Core Web Vitals (LCP 2,5 s · INP 200 ms · CLS 0,1). Pour chaque constat : **constat · preuve · gravité**. Vérifier à la main tout canonical « AUTRE » : une **boucle** n'existe que si les deux pages se pointent l'une l'autre.
 Livrable : fiche de 1 page + 3 captures maximum.
 
 ### Étape 3 — On-page (5 pages)
 Choisir 5 pages liées aux requêtes de l'étape 0 (accueil, 2 services/catégories, 2 produits/articles). Tableau **1 ligne = 1 page** (title, meta, H1, Hn, URL, alt, maillage, contenu) avec code vert/orange/rouge. Compléter : noms de fichiers et alt de 5 images ; liens internes **entrants** et sortants (crawler les pages du sitemap : entrants dans le corps vs menu) ; qualité du contenu (original, utile, à jour, adapté à l'intention). **Réécrire une page** : avant/après du title, de la meta et du H1 + plan Hn, en reprenant les mots de la requête cible ; ne reprendre que des faits vérifiés sur le site.
+
+### Étape 3 bis — Structure Hn, maillage interne et cocon sémantique (toutes les pages)
+Suivre `references/cocon-semantique.md`. En résumé :
+```
+bash scripts/seo_audit.sh https://exemple.com <toutes les URL du sitemap> --hn --maillage
+```
+- **Hn** : 1 H1, premier titre = H1, aucun saut de niveau, aucun titre vide, pas de gabarit répété sur ≥ 3 pages (le script les liste), titres qui disent le sujet de la section. Une structure sans faute n'est pas forcément optimisée : juger aussi le contenu des titres.
+- **Maillage** : pages orphelines (0 lien du corps), pages les plus liées, ancres génériques (« Accueil », « En savoir plus »), liens vers des pages hors sitemap. Toujours citer le nombre de pages explorées.
+- **Cocon** : dessiner l'arbre mère → filles → petites-filles, vérifier les liens attendus (vers la mère, les sœurs, les filles), une page = une intention, puis **champ lexical** de chaque page fille (10-15 mots attendus, présents/absents, ville cible vs région, prix, urgence ; statut *hypothèse*). Proposer l'arbre cible (existe / à créer), une page à la fois, jamais de pages vides ou copiées.
+Livrable : tableau Hn, tableau de maillage, schéma de l'arbre, champ lexical par page.
 
 ### Étape 4 — Popularité et SEO local
 - Backlinks (Ahrefs Backlink Checker gratuit : **demander les captures à l'humain**). Relever DR, backlinks, domaines référents (et % dofollow) ; classer les liens visibles par DR ; **profil d'ancres calculé** (marque / URL nue / générique / descriptive / exacte) sur les liens visibles, en précisant l'échantillon (gratuit = 1 lien par domaine, ~20 liens).
@@ -76,3 +86,4 @@ Tableau de recommandations : #, pilier (T/C/P), action précise, constat source,
 - `references/modeles-livrables.md` — modèles : fiche de relevé Google, tableaux, KPI, tests IA, matrice, plan 90 j, génération du PDF.
 - `references/oral-vulgarisation.md` — traduire le jargon pour l'oral.
 - `references/pieges-et-lecons.md` — erreurs réelles à ne pas reproduire.
+- `references/cocon-semantique.md` — structure Hn, maillage interne, cocon sémantique et champ lexical : contrôles, gravité, méthode, livrable.
