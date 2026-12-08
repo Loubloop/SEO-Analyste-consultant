@@ -16,6 +16,10 @@
 - **404** : on en trouve aussi via les **backlinks** (liens vers d'anciennes URL), pas seulement via le menu. Redirection 301 à recommander.
 - **Mots d'une page** : choisir une méthode (page entière ou corps seul) et la garder pour toutes les pages ; l'indiquer (le script compte la page entière, menu inclus).
 - **Terrain vs laboratoire** : ne pas mélanger CrUX et Lighthouse dans une même phrase.
+- **Sitemap sur un autre domaine** : un robots.txt qui déclare un sitemap hébergé ailleurs (ancienne adresse de l'outil de création, par exemple `*.lovable.app`) a fait auditer les pages du mauvais domaine. Le script le signale désormais ; tester l'autre domaine à part : il héberge souvent une **ancienne copie** du site.
+- **`site:` montre l'état connu de Google, pas le site actuel** : des titres affichés par Google différents des titres actuels prouvent que Google n'est pas repassé depuis une refonte. Comparer avec l'ancienne copie si elle existe.
+- **Ancres avec `#`** : `glossaire#faitage` est un lien vers `glossaire`. Un premier comptage qui ignorait ces liens a donné 1 page liée au lieu de 6. Le script les compte correctement.
+- **Hn « sans faute » ≠ Hn optimisés** : 1 H1 et aucun saut, mais les mêmes intertitres sur 5 pages et des H2 vagues (« Nos savoir-faire. »). Toujours lire le contenu des titres, pas seulement leur ordre.
 
 ## Popularité et local
 - Ahrefs gratuit : un lien par domaine, ~20 liens visibles ; le profil d'ancres porte sur cet échantillon, pas sur tous les backlinks. Le dire à chaque fois.

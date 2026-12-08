@@ -14,6 +14,12 @@ Règle : **une idée par slide, une idée par phrase, un terme technique seuleme
 | H1 | « Le grand titre sur la page. » |
 | Texte alternatif (alt) | « La description d'une image, pour Google et les malvoyants. » |
 | Maillage interne | « Les liens entre les pages du site. » |
+| H1, H2, H3 (Hn) | « Le grand titre, les chapitres et les sous-parties d'une page : Google les lit comme un sommaire. » |
+| Saut de niveau Hn | « Un sous-chapitre sans chapitre au-dessus : le sommaire est troué. » |
+| Page orpheline | « Une page vers laquelle aucune autre ne renvoie : Google la croit sans importance. » |
+| Ancre | « Le texte cliquable d'un lien ; il dit à Google de quoi parle la page visée. » |
+| Cocon sémantique | « Le site rangé comme un arbre généalogique : une page mère, des pages filles par métier, des petites-filles sur des questions précises. » |
+| Champ lexical | « Les mots qu'un client s'attend à lire sur ce sujet ; s'ils manquent, Google doute que la page réponde. » |
 | Backlink | « Un lien d'un autre site vers le nôtre ; c'est un vote de confiance. » |
 | Domain Rating (DR) 29 | « Un score d'autorité du site : 29 sur 100. » |
 | Profil d'ancres naturel | « Les liens ne répètent pas de mots-clés artificiels : ça paraît spontané. » |

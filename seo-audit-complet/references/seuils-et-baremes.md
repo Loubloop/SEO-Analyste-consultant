@@ -15,11 +15,12 @@
 - Meta description ≈ 120-160 caractères, verbe d'action, unique ; sans elle Google invente l'extrait.
 - Un seul H1 portant l'idée de la requête ; Hn hiérarchisés ; pas de H3 de pied de page sans valeur.
 - Alt descriptif pour les images de contenu ; vide acceptable pour les images décoratives (le dire).
+- Plan Hn : premier titre = H1, aucun saut de niveau (H2 → H4), aucun titre vide, pas de point final, pas le même intertitre sur ≥ 3 pages. Détail et gravités : `cocon-semantique.md`.
 
 ## Échelle de gravité (partie technique)
 - **Critique** : empêche l'indexation correcte d'une page importante (canonical vers une autre page, noindex par erreur, robots qui bloque, boucle de canonicals).
-- **Important** : affaiblit visibilité ou expérience (LCP hors seuil, titles fautifs, metas absentes, 404 liée par des sites externes, images très lourdes, doublons de contenu).
-- **Mineur** : sans urgence (doublons de sitemap, hreflang incomplet, redirection propre).
+- **Important** : affaiblit visibilité ou expérience (LCP hors seuil, titles fautifs, metas absentes, 404 liée par des sites externes, images très lourdes, doublons de contenu, page sans H1, page qui doit se positionner mais orpheline).
+- **Mineur** : sans urgence (doublons de sitemap, hreflang incomplet, redirection propre, saut de niveau Hn, titre vide, gabarit d'intertitres répété, ancres génériques).
 - **Conforme** : à signaler aussi (HTTPS, redirections en 301, robots sans blocage) — un audit n'est pas qu'une liste de défauts.
 
 ## Impact / effort (recommandations)
